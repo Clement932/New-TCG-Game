@@ -1,0 +1,920 @@
+:root {
+    --primary: #3b82f6;
+    --primary-glow: #60a5fa;
+    --accent: #10b981;
+    --gold: #fbbf24;
+    --locked: #ef4444;
+    --bg-dark: #020617;
+    --bg-panel: rgba(15, 23, 42, 0.9);
+    --border: rgba(255, 255, 255, 0.1);
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --font-main: 'Outfit', sans-serif;
+    --font-tech: 'Rajdhani', sans-serif;
+    --ease-out: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+
+body {
+    margin: 0; background-color: var(--bg-dark); color: var(--text-main);
+    font-family: var(--font-main); overflow: hidden; height: 100vh;
+    user-select: none;
+}
+
+/* --- BACKGROUNDS & FX --- */
+.bg-gradient {
+    position: fixed; inset: 0; z-index: -2;
+    background: radial-gradient(circle at 80% 20%, #1e293b 0%, #020617 70%);
+}
+.bg-noise {
+    position: fixed; inset: 0; z-index: -1; opacity: 0.04; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Confettis */
+.confetti {
+    position: absolute; width: 8px; height: 8px; background: var(--gold);
+    top: -10px; z-index: 1000; pointer-events: none;
+    animation: fall linear forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+.god-confetti { position: absolute; width: 12px; height: 12px; background: white; top: -10px; z-index: 1000; box-shadow: 0 0 10px gold; animation: fall linear forwards; border-radius: 50%; }
+
+
+/* --- LAYOUT --- */
+.app-layout { display: flex; height: 100vh; width: 100%; transition: 0.3s; }
+
+#mobile-menu-btn {
+    position: fixed; top: 15px; left: 15px; z-index: 60;
+    background: var(--bg-panel); border: 1px solid var(--border);
+    color: white; padding: 8px 12px; border-radius: 8px;
+    font-size: 20px; cursor: pointer; display: none;
+}
+
+/* --- SIDEBAR --- */
+.sidebar {
+    width: 320px; background: var(--bg-panel);
+    backdrop-filter: blur(20px); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; padding: 25px; gap: 20px;
+    flex-shrink: 0; z-index: 50; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.brand h1 { margin: 0; font-family: var(--font-tech); font-size: 32px; letter-spacing: 1px; line-height: 1; }
+.text-accent { color: var(--primary); text-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+.subtitle { margin: 0; font-size: 11px; letter-spacing: 3px; color: var(--text-muted); font-weight: 700; margin-left: 2px; }
+
+/* Stats Box */
+.booster-stats-box {
+    background: rgba(0,0,0,0.4); padding: 15px;
+    border-radius: 12px; border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 10px;
+}
+
+.level-row { display: flex; flex-direction: column; gap: 5px; margin-bottom: 5px; }
+.level-info { display: flex; justify-content: space-between; align-items: center; }
+.level-val { font-family: var(--font-tech); font-size: 18px; color: var(--gold); font-weight: 700; }
+.xp-track { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; position: relative; }
+.xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #60a5fa, #3b82f6); transition: width 0.5s; box-shadow: 0 0 10px var(--primary); }
+.xp-text { font-size: 9px; color: var(--text-muted); text-align: right; margin-top: 2px; }
+
+.energy-fill {
+    height: 100%; width: 0%; 
+    background: linear-gradient(90deg, #10b981, #34d399); 
+    transition: width 0.5s; 
+}
+.stats-divider { height: 1px; background: var(--border); width: 100%; }
+.counters-row { display: flex; justify-content: space-between; align-items: center; }
+.stat-item { text-align: center; flex: 1; display: flex; flex-direction: column; }
+.stat-label { font-size: 10px; color: var(--text-muted); font-weight: 700; letter-spacing: 1px; margin-bottom: 2px; }
+.stat-value { font-family: var(--font-tech); font-size: 18px; color: white; font-weight: 700; text-shadow: 0 0 10px rgba(255,255,255,0.2); }
+.stat-separator { width: 1px; height: 25px; background: var(--border); margin: 0 10px; }
+
+
+/* Buttons Sidebar */
+.shop-btn-sidebar {
+    width: 100%; padding: 12px; background: linear-gradient(90deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.02));
+    border: 1px solid rgba(251, 191, 36, 0.3); border-radius: 10px;
+    color: var(--gold); font-family: var(--font-tech); font-weight: 700; font-size: 14px;
+    cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+    transition: 0.2s;
+}
+.shop-btn-sidebar:hover { background: rgba(251, 191, 36, 0.2); box-shadow: 0 0 15px rgba(251, 191, 36, 0.2); }
+.shop-timer-badge { font-size: 12px; background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+
+/* NOUVEAU : Game Buttons */
+.sidebar-games { display: flex; flex-direction: column; gap: 8px; margin-top: 0; }
+/* Modification pour aligner le texte à gauche proprement */
+.game-btn {
+    width: 100%; padding: 10px 12px; background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border); border-radius: 10px; color: white;
+    font-family: var(--font-tech); cursor: pointer; text-align: left;
+    display: flex; align-items: center; /* Enlève justify-content: space-between */
+    gap: 15px; /* Espace entre l'icône et le texte */
+    transition: 0.2s; font-size: 14px; font-weight: 600;
+}
+.game-btn:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--primary); }
+
+/* Pousse la pastille rouge tout à droite */
+.notif-dot { 
+    width: 8px; height: 8px; background: var(--accent); 
+    border-radius: 50%; box-shadow: 0 0 10px var(--accent);
+    margin-left: auto; /* C'est ça qui garde la notif à droite */
+}
+/* Navigation */
+.nav-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 5px; margin-top: 10px; }
+.nav-scroll::-webkit-scrollbar { width: 3px; background: transparent; }
+.nav-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+.nav-label { font-size: 10px; font-weight: 700; color: var(--text-muted); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
+
+.set-btn {
+    width: 100%; padding: 14px 16px; border: 1px solid transparent;
+    background: linear-gradient(90deg, rgba(255,255,255,0.03), transparent);
+    color: var(--text-muted); border-radius: 10px; cursor: pointer;
+    text-align: left; font-family: var(--font-main); font-size: 14px; font-weight: 500;
+    transition: all 0.2s; position: relative; overflow: hidden;
+}
+.set-btn:hover:not(.locked) { background: rgba(255,255,255,0.08); color: white; padding-left: 20px; }
+.set-btn.active {
+    background: rgba(59, 130, 246, 0.15); border: 1px solid rgba(59, 130, 246, 0.3);
+    color: white; font-weight: 600; box-shadow: 0 0 15px rgba(59, 130, 246, 0.1);
+}
+.set-btn.locked { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); border: 1px dashed rgba(255,255,255,0.1); }
+.lock-icon { float: right; font-size: 12px; color: var(--locked); font-weight: bold; }
+
+/* User Stats */
+.user-stats {
+    background: rgba(0,0,0,0.3); padding: 15px; border-radius: 12px;
+    border: 1px solid var(--border); cursor: pointer; transition: 0.2s;
+}
+.user-stats:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+.stats-row { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 8px; font-weight: 600; }
+.progress-track { height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; overflow: hidden; margin-bottom: 8px; }
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), #34d399); transition: width 0.8s var(--ease-out); }
+.stats-footer { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+.open-album-hint { color: var(--primary); font-weight: 700; font-size: 10px; letter-spacing: 0.5px; }
+
+/* --- MAIN STAGE --- */
+.stage { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+/* Currency */
+.currency-box {
+    position: absolute; top: 40px; right: 40px; z-index: 20;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+    border: 1px solid var(--gold);
+    padding: 8px 18px; border-radius: 30px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 0 15px rgba(251, 191, 36, 0.2);
+    transition: transform 0.2s;
+}
+.currency-box:hover { transform: scale(1.05); }
+.coin-icon {
+    width: 20px; height: 20px; background: var(--gold); color: #000;
+    border-radius: 50%; font-weight: 900; font-size: 14px;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset -2px -2px 5px rgba(0,0,0,0.3);
+}
+#user-money { font-family: var(--font-tech); font-weight: 700; font-size: 20px; color: var(--gold); }
+
+/* Top HUD */
+.top-hud {
+    position: absolute; top: 40px; left: 40px;
+    z-index: 20; width: auto; max-width: 350px;
+    text-align: left; pointer-events: none; opacity: 0; 
+    transform: translateX(-30px); transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.top-hud.visible { opacity: 1; transform: translateX(0); }
+#hud-set-title { margin: 0 0 10px; font-family: var(--font-tech); font-size: 24px; letter-spacing: 2px; color: white; text-shadow: 0 2px 10px rgba(0,0,0,0.5); text-transform: uppercase; }
+.hud-stats-container { display: flex; align-items: center; gap: 12px; background: rgba(0, 0, 0, 0.5); backdrop-filter: blur(10px); padding: 8px 20px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.15); width: fit-content; }
+.hud-progress-track { width: 120px; height: 6px; background: rgba(255,255,255,0.15); border-radius: 10px; overflow: hidden; }
+.hud-progress-fill { height: 100%; background: var(--primary); box-shadow: 0 0 10px var(--primary); transition: width 0.5s; }
+
+/* Views */
+.view { position: absolute; width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: 0.4s var(--ease-out); }
+.hidden { opacity: 0; pointer-events: none; transform: scale(0.9); filter: blur(10px); }
+.active { opacity: 1; pointer-events: auto; transform: scale(1); filter: blur(0); }
+
+/* Booster Animation */
+/* --- Modification pour style.css --- */
+
+/* On change width fixe en max-width pour la flexibilité */
+.booster-wrapper { 
+    position: relative; 
+    width: 100%; 
+    max-width: 280px; /* Largeur max conservée */
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.booster-container { 
+    position: relative; 
+    width: 100%; 
+    cursor: pointer; 
+    transition: transform 0.3s var(--ease-out); 
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); 
+    /* Centrage */
+    display: flex;
+    justify-content: center;
+}
+
+/* LE CORRECTIF EST ICI : on ajoute max-height: 45vh */
+.booster-container img { 
+    width: auto; /* Laisser la largeur s'adapter */
+    height: auto;
+    max-width: 100%;
+    max-height: 45vh; /* Limite la hauteur à 45% de l'écran visible */
+    object-fit: contain; /* Conserve les proportions */
+    display: block; 
+    -webkit-user-drag: none; 
+}
+.booster-container:hover { animation: hoverShake 0.5s ease-in-out infinite alternate; }
+@keyframes hoverShake { 0% { transform: scale(1.05) rotate(0deg); } 33% { transform: scale(1.05) rotate(-2deg); } 66% { transform: scale(1.05) rotate(2deg); } 100% { transform: scale(1.05) rotate(0deg); } }
+.booster-container.shaking { animation: openShake 0.5s ease-in-out infinite; }
+.booster-container.opened { animation: vanish 0.3s forwards; pointer-events: none; }
+@keyframes openShake { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-5deg); } 75% { transform: rotate(5deg); } }
+@keyframes vanish { 0% { opacity: 1; transform: scale(1.1); } 100% { opacity: 0; transform: scale(1.5); } }
+.tap-hint { margin-top: 30px; font-family: var(--font-tech); letter-spacing: 3px; color: var(--primary-glow); font-weight: 700; animation: pulse 2s infinite; font-size: 14px; }
+.set-title { margin-top: 40px; font-weight: 300; font-size: 20px; color: var(--text-muted); opacity: 0.8; }
+.booster-price-tag { margin-top: 15px; background: rgba(0,0,0,0.5); border: 1px solid var(--gold); color: var(--gold); padding: 5px 15px; border-radius: 20px; font-family: var(--font-tech); font-size: 18px; font-weight: 700; display: inline-block; }
+
+/* Cards Grid */
+#cards-grid { display: flex; gap: 20px; perspective: 1200px; height: 380px; align-items: center; justify-content: center; width: 100%; flex-wrap: nowrap; }
+.flip-card { width: 220px; height: 307px; position: relative; cursor: pointer; transform-style: preserve-3d; transition: transform 0.6s var(--ease-out); border-radius: 14px; transform: rotateY(0deg) rotateX(0deg); will-change: transform; transform-origin: center center; }
+.flip-card.flipped { transform: rotateY(180deg); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 20px rgba(0,0,0,0.4); }
+.front { background: #1a1a1a url('https://tcg.pokemon.com/assets/img/global/tcg-card-back-2x.jpg') center/cover; border: 1px solid rgba(255,255,255,0.1); }
+.back { transform: rotateY(180deg); background: #0f172a; }
+.back img { width: 100%; height: 100%; object-fit: cover; }
+.holo-overlay { position: absolute; inset: 0; border-radius: 14px; pointer-events: none; z-index: 2; background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.1) 100%); opacity: 0; mix-blend-mode: overlay; transition: opacity 0.2s; }
+.flip-card.flipped:hover .holo-overlay { opacity: 1; }
+.new-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent); color: #000; font-weight: 900; padding: 4px 12px; border-radius: 20px; font-size: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); z-index: 100; white-space: nowrap; pointer-events: none; animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); backface-visibility: hidden; }
+.face.back { overflow: visible !important; }
+@keyframes popIn { from { transform: translateX(-50%) scale(0); opacity: 0; } to { transform: translateX(-50%) scale(1); opacity: 1; } }
+
+/* Rarity */
+.is-rare { box-shadow: 0 0 30px rgba(251, 191, 36, 0.4); animation: rarePulse 3s infinite; }
+@keyframes rarePulse { 0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); } 50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.6); } }
+.rarity-ur .back { border: 2px solid #a855f7; }
+.rarity-ur .holo-overlay { background: linear-gradient(45deg, rgba(168,85,247,0.2), transparent); opacity: 0.3; }
+
+/* Actions */
+.actions { display: flex; flex-direction: column; align-items: center; gap: 15px; margin-top: 20px; z-index: 50; }
+.btn-primary { padding: 14px 40px; background: white; color: var(--bg-dark); border: none; border-radius: 50px; font-family: var(--font-tech); font-weight: 700; font-size: 16px; letter-spacing: 1px; cursor: pointer; transition: 0.2s; box-shadow: 0 0 20px rgba(255,255,255,0.1); animation: fadeInBtn 0.5s ease-out; }
+.btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(255,255,255,0.3); }
+.btn-secondary { background: transparent; border: 1px solid rgba(255, 255, 255, 0.2); color: var(--text-muted); padding: 10px 30px; border-radius: 50px; font-family: var(--font-tech); font-weight: 600; font-size: 14px; cursor: pointer; transition: 0.2s; animation: fadeInBtn 0.5s ease-out 0.1s backwards; }
+.btn-secondary:hover { border-color: white; color: white; background: rgba(255,255,255,0.05); }
+.btn-reset { position: fixed; bottom: 20px; right: 20px; background: rgba(0,0,0,0.5); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); padding: 10px; border-radius: 50%; cursor: pointer; transition: 0.2s; z-index: 200; }
+.btn-reset:hover { background: #ef4444; color: white; }
+
+/* Overlays Common */
+.overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px); display: flex; align-items: center; justify-content: center; transition: 0.3s; }
+.overlay-glass { width: 95%; max-width: 1100px; height: 90vh; background: #0f172a; border: 1px solid var(--border); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.7); }
+.overlay-header { padding: 20px 30px; background: rgba(255,255,255,0.02); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+.header-left { display: flex; align-items: center; gap: 30px; }
+.overlay-header h2 { margin: 0; font-family: var(--font-tech); letter-spacing: 2px; }
+.filter-pills { display: flex; gap: 8px; }
+.filter-btn { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 6px 16px; border-radius: 20px; font-size: 12px; cursor: pointer; font-weight: 600; transition: 0.2s; }
+.filter-btn.active, .filter-btn:hover { background: var(--primary); border-color: var(--primary); color: white; }
+.btn-sell-dupes { background: rgba(251, 191, 36, 0.1); border: 1px solid var(--gold); color: var(--gold); padding: 8px 16px; border-radius: 20px; font-family: var(--font-tech); font-weight: 700; cursor: pointer; font-size: 13px; letter-spacing: 0.5px; transition: 0.2s; }
+.btn-sell-dupes:hover { background: var(--gold); color: #000; box-shadow: 0 0 15px rgba(251, 191, 36, 0.3); }
+.btn-close { background: none; border: none; color: white; font-size: 32px; cursor: pointer; opacity: 0.7; }
+.btn-close:hover { opacity: 1; }
+.overlay-scroll { flex: 1; overflow-y: auto; padding: 30px; }
+
+/* Album Items */
+.set-group { margin-bottom: 20px; border: 1px solid var(--border); border-radius: 12px; background: rgba(255,255,255,0.01); overflow: hidden; }
+.set-header { width: 100%; padding: 18px 25px; background: transparent; border: none; color: white; text-align: left; font-family: var(--font-tech); font-size: 18px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.set-header:hover { background: rgba(255,255,255,0.03); }
+.set-header.active { background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent); border-left: 4px solid var(--primary); }
+.count-badge { background: rgba(0,0,0,0.3); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-family: var(--font-main); color: var(--text-muted); }
+.set-body { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; background: rgba(0,0,0,0.3); }
+.set-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; padding: 25px; }
+.album-card { aspect-ratio: 2.5/3.5; border-radius: 8px; position: relative; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; transition: 0.2s; }
+.album-card.owned { border: none; background: transparent; cursor: zoom-in; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+.album-card.owned:hover { transform: translateY(-5px) scale(1.05); z-index: 2; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+.album-card img { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; opacity: 1; transition: transform 0.2s; }
+.missing-num { font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.1); font-family: var(--font-tech); }
+.qty-badge { position: absolute; top: 5px; right: 5px; background: rgba(0,0,0,0.8); border: 1px solid var(--border); color: white; font-size: 10px; padding: 2px 6px; border-radius: 4px; font-weight: 700; font-family: var(--font-tech); z-index: 5; }
+.btn-sell-single { position: absolute; bottom: 5px; right: 5px; background: var(--gold); border: none; font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; cursor: pointer; z-index: 10; }
+
+/* Shop */
+.shop-timer-container { font-family: var(--font-tech); font-size: 18px; color: var(--gold); border: 1px solid var(--gold); padding: 5px 15px; border-radius: 20px; background: rgba(251, 191, 36, 0.1); }
+.shop-wallet { font-family: var(--font-tech); font-size: 18px; font-weight: bold; margin-right: 20px; }
+.shop-info-bar { padding: 10px 30px; background: rgba(255,255,255,0.03); color: var(--text-muted); font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+.btn-refresh-shop { background: transparent; border: 1px solid var(--border); color: var(--text-muted); padding: 4px 12px; border-radius: 12px; cursor: pointer; font-size: 11px; }
+.btn-refresh-shop:hover { border-color: white; color: white; }
+.shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 20px; padding: 30px; }
+.shop-card-wrapper { background: rgba(0,0,0,0.3); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; align-items: center; gap: 10px; border: 1px solid var(--border); transition: 0.2s; }
+.shop-card-wrapper:hover { border-color: var(--gold); transform: translateY(-3px); }
+.shop-card-img { width: 100%; aspect-ratio: 2.5/3.5; border-radius: 8px; object-fit: cover; }
+.shop-price-tag { color: var(--gold); font-family: var(--font-tech); font-weight: 700; font-size: 18px; display: flex; align-items: center; gap: 5px; }
+.btn-buy-card { width: 100%; padding: 8px; background: var(--gold); color: #000; border: none; border-radius: 6px; font-family: var(--font-tech); font-weight: 700; cursor: pointer; transition: 0.2s; }
+.btn-buy-card:hover { transform: scale(1.05); box-shadow: 0 0 10px var(--gold); }
+.btn-buy-card:disabled { background: #333; color: #555; cursor: not-allowed; transform: none; box-shadow: none; }
+
+
+/* --- NOUVEAU CSS : JEUX & QUETES & STATS --- */
+
+/* Quests */
+.quest-item {
+    background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border);
+    padding: 15px; border-radius: 12px; margin-bottom: 10px; display: flex;
+    justify-content: space-between; align-items: center;
+}
+.quest-info h4 { margin: 0 0 5px; font-family: var(--font-tech); color: var(--gold); }
+.quest-desc { font-size: 12px; color: var(--text-muted); }
+.quest-progress-bg { width: 150px; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.quest-progress-fill { height: 100%; background: var(--primary); width: 0%; transition: 0.5s; }
+.btn-claim { background: var(--accent); color: #000; border: none; padding: 5px 15px; border-radius: 6px; font-weight: bold; cursor: pointer; }
+.btn-claim:disabled { background: #333; color: #555; cursor: default; }
+.quest-completed { opacity: 0.5; filter: grayscale(1); }
+
+/* Games Hub */
+.games-hub { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; padding: 30px; }
+.game-card { background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px; border: 1px solid var(--border); text-align: center; display: flex; flex-direction: column; align-items: center; gap: 15px; }
+.game-card h3 { margin: 0; font-family: var(--font-tech); color: var(--primary-glow); }
+
+/* Roue */
+.wheel-container { position: relative; width: 200px; height: 200px; margin: 10px auto; }
+.wheel { width: 100%; height: 100%; border-radius: 50%; border: 4px solid white; position: relative; overflow: hidden; transition: transform 4s cubic-bezier(0.1, 0.99, 0.1, 0.99); }
+.wheel-section { position: absolute; width: 50%; height: 50%; background: var(--clr); transform-origin: bottom right; transform: rotate(calc(60deg * var(--i))); top: 0; left: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); display: flex; align-items: center; justify-content: center; }
+.wheel-section span { transform: rotate(-45deg); font-weight: bold; color: white; font-size: 14px; margin-top: 30px; margin-left: 30px; }
+.wheel-marker { position: absolute; top: -10px; left: 50%; transform: translateX(-50%); font-size: 24px; color: white; z-index: 10; text-shadow: 0 2px 5px black; }
+.timer-text { font-family: monospace; font-size: 12px; color: var(--accent); }
+
+/* Battle */
+#battle-area { background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px; width: 100%; }
+.battle-row { display: flex; justify-content: space-around; align-items: center; margin-bottom: 10px; }
+.battle-slot { width: 80px; height: 110px; border: 1px dashed rgba(255,255,255,0.3); border-radius: 6px; display: flex; align-items: center; justify-content: center; background-size: cover; background-position: center; font-size: 10px; color: #aaa; }
+.battle-slot img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.vs-text { font-family: var(--font-tech); font-weight: 900; color: var(--locked); font-size: 24px; }
+#battle-result { font-weight: bold; font-family: var(--font-tech); min-height: 20px; }
+
+/* Stats Overlay */
+.stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 20px; }
+.stat-card { background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 20px; border-radius: 12px; text-align: center; }
+.stat-card.full-width { grid-column: span 2; }
+.stat-title { display: block; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+.stat-number { font-family: var(--font-tech); font-size: 24px; font-weight: 700; color: white; }
+
+/* Showcase (Vitrine) */
+.showcase-container { position: absolute; bottom: 30px; display: flex; gap: 10px; background: rgba(0,0,0,0.4); padding: 10px 20px; border-radius: 20px; border: 1px solid var(--border); backdrop-filter: blur(5px); z-index: 40; transition: 0.3s; }
+.showcase-container:hover { background: rgba(0,0,0,0.6); transform: scale(1.02); }
+.showcase-slot { width: 45px; height: 63px; border: 1px dashed rgba(255,255,255,0.2); border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; transition: 0.2s; overflow: hidden; }
+.showcase-slot:hover { border-color: var(--gold); }
+.showcase-slot img { width: 100%; height: 100%; object-fit: cover; }
+.empty-slot { color: rgba(255,255,255,0.2); font-size: 20px; font-weight: bold; }
+
+/* Recherche */
+.search-input { background: rgba(255,255,255,0.1); border: 1px solid var(--border); border-radius: 20px; padding: 6px 15px; color: white; font-family: var(--font-main); font-size: 13px; outline: none; width: 180px; transition: 0.2s; }
+.search-input:focus { border-color: var(--primary); background: rgba(255,255,255,0.15); }
+
+/* 3D Zoom Overlay */
+.zoom-3d-container { perspective: 1000px; width: auto; height: auto; display: flex; align-items: center; justify-content: center; position: relative; }
+#zoom-img { max-height: 80vh; max-width: 90vw; border-radius: 20px; box-shadow: 0 0 60px rgba(0,0,0,0.8); transition: transform 0.1s; transform-style: preserve-3d; }
+.zoom-shine { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,0.4), transparent 40%); opacity: 0; pointer-events: none; mix-blend-mode: overlay; border-radius: 20px; }
+.zoom-hint { position: absolute; bottom: 20px; color: white; font-family: var(--font-tech); opacity: 0.7; pointer-events: none; }
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    #mobile-menu-btn { display: block; }
+    .sidebar { position: fixed; height: 100%; transform: translateX(-100%); box-shadow: 10px 0 30px rgba(0,0,0,0.5); }
+    .sidebar.open { transform: translateX(0); }
+    .stage { padding-top: 60px; }
+    .top-hud { top: 15px; left: 50%; width: 90%; max-width: none; text-align: center; transform: translateX(-50%) translateY(-10px); }
+    .top-hud.visible { transform: translateX(-50%) translateY(0); }
+    #hud-set-title { text-align: center; font-size: 18px; }
+    .hud-stats-container { padding: 4px 12px; margin: 0 auto; display: inline-flex; }
+    .currency-box { top: 15px; right: 15px; padding: 4px 12px; }
+    .coin-icon { width: 16px; height: 16px; font-size: 10px; }
+    #user-money { font-size: 16px; }
+    #cards-grid { height: auto; flex-wrap: wrap; gap: 10px; padding: 20px; overflow-y: auto; justify-content: center; align-content: center; }
+    .flip-card { width: 45%; height: auto; aspect-ratio: 2.5/3.5; }
+    .booster-container { width: 200px; }
+    .overlay-glass { width: 100%; height: 100%; border-radius: 0; border: none; }
+    .header-left { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .set-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 15px; }
+    .header-right { flex-direction: column-reverse; align-items: flex-end; gap: 10px; }
+    .shop-grid { grid-template-columns: repeat(2, 1fr); padding: 15px; }
+    .games-hub { grid-template-columns: 1fr; }
+    .showcase-container { bottom: 10px; padding: 5px 10px; transform: scale(0.9); }
+}
+
+@keyframes flashBang { 0% { opacity: 0; transform: scale(0.5); } 50% { opacity: 1; transform: scale(1.5); } 100% { opacity: 0; transform: scale(2); } }
+
+/* --- NOUVEAU CSS : SIDEBAR DROITE --- */
+
+/* --- Modification Sidebar Droite (Sélection Boosters) --- */
+
+.right-sidebar {
+    width: 250px; /* Réduit de 320px à 250px */
+    background: var(--bg-panel);
+    backdrop-filter: blur(20px); 
+    border-left: 1px solid var(--border);
+    display: flex; 
+    flex-direction: column; 
+    
+    padding: 15px; /* Réduit de 25px à 15px pour gagner de la place */
+    gap: 15px; /* Réduit l'espace entre les éléments */
+    
+    flex-shrink: 0; 
+    z-index: 50; 
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Optionnel : Ajuster la taille du titre dans la barre de droite pour qu'il ne soit pas coupé */
+.right-sidebar .brand h2 {
+    font-size: 24px; /* Réduit la taille de la police si nécessaire */
+}
+
+#mobile-set-btn {
+    position: fixed; top: 15px; right: 15px; z-index: 60;
+    background: var(--bg-panel); border: 1px solid var(--border);
+    color: white; padding: 8px 12px; border-radius: 8px;
+    font-size: 20px; cursor: pointer; display: none;
+}
+
+/* RESPONSIVE: Gérer les 2 sidebars sur mobile */
+@media (max-width: 1024px) {
+    .app-layout { overflow-x: hidden; }
+    
+    /* Le bouton Set apparaît */
+    #mobile-set-btn { display: block; }
+    
+    /* La sidebar droite se cache à droite */
+    .right-sidebar {
+        position: fixed; top: 0; right: 0; bottom: 0;
+        transform: translateX(100%);
+        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+    }
+    .right-sidebar.open { transform: translateX(0); }
+    
+    /* La sidebar gauche se cache à gauche (inchangé mais ajusté) */
+    .sidebar { z-index: 60; }
+}
+
+/* Bouton d'accès Aventure */
+.adventure-access-btn {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(15, 23, 42, 0.9);
+    border: 1px solid var(--primary);
+    backdrop-filter: blur(10px);
+    padding: 15px;
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    z-index: 40;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.adventure-access-btn:hover {
+    transform: translateY(-50%) scale(1.1);
+    border-color: var(--gold);
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+}
+
+.adventure-icon { font-size: 30px; }
+.adventure-text span { font-family: var(--font-tech); color: white; font-weight: 700; font-size: 16px; display: block; }
+.adventure-text small { color: var(--text-muted); font-size: 10px; text-transform: uppercase; letter-spacing: 1px; }
+
+/* Responsive: En bas sur mobile */
+@media (max-width: 768px) {
+    .adventure-access-btn {
+        top: auto; bottom: 80px; right: 20px;
+        flex-direction: row; transform: none;
+        padding: 10px 20px;
+    }
+    .adventure-access-btn:hover { transform: scale(1.05); }
+}
+
+/* --- NOUVEAUX BOUTONS BOOSTERS --- */
+.set-card-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.set-card-btn:hover:not(.locked) {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+    border-color: var(--primary);
+}
+
+.set-card-btn.active {
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.05));
+    border-color: var(--primary);
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+}
+
+.set-card-img-wrapper {
+    width: 40px;
+    height: 56px;
+    flex-shrink: 0;
+}
+
+.set-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+.set-card-img.grayscale {
+    filter: grayscale(1) opacity(0.5);
+}
+
+.set-card-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.set-name {
+    font-family: var(--font-tech);
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+}
+
+.mini-progress-track {
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    width: 100%;
+    margin-bottom: 2px;
+}
+
+.mini-progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+}
+
+.mini-progress-text {
+    font-size: 10px;
+    color: var(--text-muted);
+}
+
+.lock-status {
+    color: var(--locked);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.set-card-btn.locked {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- CORRECTIF ESPACE SIDEBAR --- */
+
+/* 1. On réduit les marges globales de la barre latérale */
+.sidebar {
+    padding: 15px; /* Était 25px */
+    gap: 10px;     /* Était 20px */
+    /* Assure que la sidebar prend toute la hauteur sans débordement inutile */
+    height: 100vh; 
+    overflow: hidden; 
+}
+
+/* 2. On compacte la boîte de statistiques du haut */
+.booster-stats-box {
+    padding: 10px; /* Plus petit */
+    gap: 5px;      /* Moins d'espace entre les éléments */
+}
+
+/* Réduire la taille de la police des titres */
+.stat-label {
+    font-size: 9px;
+    margin-bottom: 1px;
+}
+
+/* Réduire la hauteur des barres d'XP et d'énergie */
+.xp-track {
+    height: 6px; /* Était 8px */
+}
+
+/* Compacter la zone "Session / Total" */
+.stat-separator {
+    height: 15px; /* Plus discret */
+}
+.stat-value {
+    font-size: 16px; /* Un peu plus petit */
+}
+
+/* 3. Compacter les boutons "Zone de jeux", "Quêtes", etc. */
+.sidebar-games {
+    gap: 5px; /* Rapproche les boutons */
+}
+
+.game-btn {
+    padding: 8px 10px; /* Boutons moins hauts */
+    font-size: 13px;
+}
+.shop-btn-sidebar {
+    padding: 8px 12px; /* Bouton boutique moins haut */
+}
+
+/* 4. LE PLUS IMPORTANT : Forcer la zone de liste à s'étendre */
+.nav-scroll {
+    flex: 1; /* Force cet élément à prendre TOUT l'espace disponible restant */
+    min-height: 0; /* Important pour que le scroll fonctionne bien dans un flex container */
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto; /* Active le scroll ici */
+    margin-top: 5px;
+    padding-right: 5px;
+}
+
+/* 5. Ajuster la taille des nouvelles cartes de boosters pour qu'elles prennent moins de place */
+.set-card-btn {
+    padding: 8px; /* Un peu moins de gras */
+    margin-bottom: 6px; /* Moins d'espace entre chaque booster */
+}
+.set-card-img-wrapper {
+    width: 35px; /* Image un peu plus petite */
+    height: 48px;
+}
+.set-name {
+    font-size: 13px;
+}
+
+/* Style Bouton Colisée */
+.colosseum-access-btn {
+    bottom: 220px; /* Positionné encore au-dessus */
+    border-color: #ef4444; /* Rouge danger */
+    background: rgba(40, 0, 0, 0.9);
+}
+
+@media (min-width: 769px) {
+    .adventure-access-btn { top: 40%; } /* Aventure */
+    .market-access-btn { top: 55%; }    /* Bourse */
+    
+    .colosseum-access-btn {
+        top: 70%; /* Colisée tout en bas de la pile */
+        bottom: auto;
+        transform: translateY(-50%);
+    }
+    .colosseum-access-btn:hover {
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.4);
+        transform: translateY(-50%) scale(1.1);
+    }
+}
+
+@media (max-width: 768px) {
+    .colosseum-access-btn {
+        bottom: 220px; /* Empilé sur mobile */
+        right: 20px;
+    }
+}
+
+/* --- LEVEL UP & CELEBRATION STYLES --- */
+
+/* Animation de fond pour les célébrations */
+@keyframes bg-pulse {
+    0% { background-color: rgba(0, 0, 0, 0.85); }
+    50% { background-color: rgba(16, 185, 129, 0.2); }
+    100% { background-color: rgba(0, 0, 0, 0.85); }
+}
+
+/* Fenêtre Level Up Gaming */
+.levelup-overlay {
+    background: radial-gradient(circle, rgba(59,130,246,0.2) 0%, rgba(2,6,23,0.95) 70%);
+}
+
+.levelup-box {
+    text-align: center;
+    transform: scale(0.8);
+    opacity: 0;
+    animation: levelUpPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes levelUpPop {
+    to { transform: scale(1); opacity: 1; }
+}
+
+.levelup-title {
+    font-family: var(--font-tech);
+    font-size: 60px;
+    font-weight: 900;
+    margin: 0;
+    background: linear-gradient(to bottom, #fff, #3b82f6);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(59,130,246,0.6));
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1;
+}
+
+.levelup-val {
+    font-size: 120px;
+    font-weight: 900;
+    color: #fff;
+    font-family: var(--font-tech);
+    text-shadow: 0 0 30px var(--primary);
+    margin: 10px 0;
+    display: inline-block;
+    animation: pulseText 1s infinite alternate;
+}
+
+.btn-gaming {
+    background: linear-gradient(90deg, #2563eb, #3b82f6);
+    border: 2px solid #60a5fa;
+    color: white;
+    padding: 15px 50px;
+    font-family: var(--font-tech);
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    cursor: pointer;
+    clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+    transition: all 0.2s;
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+    margin-top: 20px;
+}
+
+.btn-gaming:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.8);
+}
+
+/* --- SET COMPLETE & BADGES (OR) --- */
+.celebration-gold .levelup-title {
+    background: linear-gradient(to bottom, #fff, #fbbf24);
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 20px rgba(251, 191, 36, 0.6));
+}
+
+.celebration-gold .levelup-val {
+    font-size: 40px;
+    color: var(--gold);
+    text-shadow: 0 0 30px var(--gold);
+}
+
+.celebration-gold .btn-gaming {
+    background: linear-gradient(90deg, #d97706, #fbbf24);
+    border-color: #fcd34d;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.4);
+}
+.celebration-gold .btn-gaming:hover {
+    box-shadow: 0 0 40px rgba(251, 191, 36, 0.8);
+}
+
+.trophy-icon {
+    font-size: 80px;
+    filter: drop-shadow(0 0 30px gold);
+    animation: floatTrophy 3s ease-in-out infinite;
+}
+
+@keyframes floatTrophy {
+    0%, 100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+/* Rayons de lumière derrière */
+.rays {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: repeating-conic-gradient(from 0deg, rgba(255,255,255,0.05) 0deg 10deg, transparent 10deg 20deg);
+    animation: rotateRays 20s linear infinite;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+}
+@keyframes rotateRays { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.btn-academy {
+    background: linear-gradient(135deg, #7c3aed, #4c1d95);
+    border-color: #a78bfa;
+}
+.btn-academy:hover {
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+    transform: translateX(-10px) scale(1.02);
+}
+/* --- DANS STYLE.CSS (Ajouter à la fin) --- */
+
+/* 1. Le Conteneur : Il centre le groupe verticalement à droite */
+.game-modes-container {
+    position: fixed;
+    right: 20px;           /* Collé à droite */
+    top: 50%;              /* Centré verticalement */
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column; /* Aligne les éléments l'un sous l'autre */
+    gap: 20px;             /* ESPACE IDENTIQUE ENTRE CHAQUE BOUTON */
+    z-index: 100;
+}
+
+/* 2. Le style commun (Taille identique pour tous) */
+.mode-btn {
+    /* Force la taille identique */
+    width: 240px;
+    height: 85px;
+    
+    /* Annule les anciens positionnements absolus */
+    position: relative !important;
+    top: auto !important; 
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0 !important;
+
+    /* Design */
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.15);
+    display: flex;
+    align-items: center;
+    padding: 0 20px; /* Espace intérieur */
+    cursor: pointer;
+    text-align: left;
+    color: white;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Effet de survol commun */
+.mode-btn:hover {
+    transform: translateX(-10px) scale(1.02); /* Se décale vers la gauche */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+/* 3. Les Couleurs Spécifiques */
+
+/* Aventure (Bleu) */
+.btn-adventure {
+    background: linear-gradient(135deg, rgba(37, 99, 235, 0.9), rgba(30, 64, 175, 0.95));
+    border-color: #60a5fa;
+}
+
+/* Mine (Gris/Bleuté) */
+.btn-mine {
+    background: linear-gradient(135deg, rgba(75, 85, 99, 0.9), rgba(55, 65, 81, 0.95));
+    border-color: #9ca3af;
+}
+
+/* Colisée (Rouge) */
+.btn-colosseum {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.9), rgba(153, 27, 27, 0.95));
+    border-color: #f87171;
+}
+
+/* 4. Style du Texte et des Icônes */
+.mode-icon {
+    font-size: 32px;
+    margin-right: 15px;
+    filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+}
+
+.mode-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.mode-text span {
+    font-family: 'Rajdhani', sans-serif; /* Votre police "Tech" */
+    font-weight: 800;
+    font-size: 18px;
+    text-transform: uppercase;
+    line-height: 1;
+    letter-spacing: 1px;
+}
+
+.mode-text small {
+    font-size: 11px;
+    opacity: 0.8;
+    margin-top: 4px;
+    font-family: sans-serif;
+    font-weight: 400;
+}

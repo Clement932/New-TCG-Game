@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Académie Pokémon - Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="academy.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="academy-layout">
+        
+        <aside class="academy-sidebar">
+            <header>
+                <h1>ACADÉMIE <span class="text-academy">PKMN</span></h1>
+                <p>Quel est ce Pokémon ?</p>
+            </header>
+
+            <div class="gen-selector-box">
+                <label>CHOISIS TA GÉNÉRATION :</label>
+                <select id="gen-select">
+                    <option value="1">Génération 1 (Kanto)</option>
+                    <option value="2">Génération 2 (Johto)</option>
+                    <option value="3">Génération 3 (Hoenn)</option>
+                    <option value="4">Génération 4 (Sinnoh)</option>
+                    <option value="5">Génération 5 (Unys)</option>
+                    <option value="6">Génération 6 (Kalos)</option>
+                    <option value="7">Génération 7 (Alola)</option>
+                    <option value="8">Génération 8 (Galar)</option>
+                    <option value="9">Génération 9 (Paldea)</option>
+                    <option value="all">TOUTES (Mixte)</option>
+                </select>
+            </div>
+
+            <div class="streak-box">
+                <div class="streak-title">SÉRIE ACTUELLE</div>
+                <div class="streak-value" id="current-streak">0</div>
+                <div class="streak-bonus">Bonus: +<span id="bonus-val">0</span>©</div>
+            </div>
+
+            <div class="stats-box">
+                <div class="stat-row">
+                    <span>Score Total:</span>
+                    <strong id="score-val">0</strong>
+                </div>
+                <div class="stat-row">
+                    <span>Meilleure Série:</span>
+                    <strong id="best-streak-val">0</strong>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="btn-start" class="btn-start" onclick="startGame()">
+                    LANCER L'EXAMEN <span class="cost">-50©</span>
+                </button>
+                <button class="btn-leave" onclick="window.close()">QUITTER</button>
+            </div>
+        </aside>
+
+        <main class="quiz-area">
+            <div id="game-screen" class="screen hidden">
+                <div class="timer-container">
+                    <div id="timer-bar" class="timer-fill"></div>
+                </div>
+
+                <div class="card-display">
+                    <div id="pokemon-image-container" class="img-wrapper silhouette">
+                        <img id="quiz-img" src="" alt="Pokemon">
+                    </div>
+                    <div id="loading-spinner" class="spinner hidden">Recherche...</div>
+                </div>
+
+                <div class="answers-grid" id="answers-container">
+                    <button class="answer-btn" onclick="checkAnswer(0)">...</button>
+                    <button class="answer-btn" onclick="checkAnswer(1)">...</button>
+                    <button class="answer-btn" onclick="checkAnswer(2)">...</button>
+                    <button class="answer-btn" onclick="checkAnswer(3)">...</button>
+                </div>
+
+                <div id="feedback-overlay" class="feedback hidden">
+                    <span id="feedback-text">CORRECT !</span>
+                </div>
+            </div>
+
+            <div id="intro-screen" class="screen">
+                <div class="intro-content">
+                    <div class="big-icon">🎓</div>
+                    <h2>PRÊT POUR L'EXAMEN ?</h2>
+                    <p>Trouvez le nom du Pokémon caché.</p>
+                    <p>Choisissez votre génération préférée à gauche.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="academy.js"></script>
+</body>
+</html>
